@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Gerador de chaveiros e cards de personagens - NuRIA</title>
+
+    <meta
+        name="description"
+        content="Gerador de chaveiros e cards a partir de personagens, ícones e ilustrações em SVG, preparado para corte e gravação a laser."
+    >
+
+    <link
+        rel="stylesheet"
+        href="style.css?v=1"
+    >
+
+</head>
+
+
+<body>
+
+
+<main class="container">
+
+
+    <!-- ========================================= -->
+    <!-- CABEÇALHO                                 -->
+    <!-- ========================================= -->
+
+    <header class="cabecalho">
+
+        <div>
+
+            <h1>
+                Gerador de chaveiros e cards de personagens - NuRIA
+            </h1>
+
+            <p>
+                Carregue um personagem, ícone ou ilustração em SVG
+                e gere uma peça para corte e gravação a laser.
+            </p>
+
+        </div>
+
+
+        <div
+            id="statusPathKit"
+            class="status-pathkit"
+        >
+            Carregando motor vetorial...
+        </div>
+
+    </header>
+
+
+
+    <!-- ========================================= -->
+    <!-- PAINEL PRINCIPAL                          -->
+    <!-- ========================================= -->
+
+    <div class="painel">
+
+
+        <!-- ===================================== -->
+        <!-- VISUALIZAÇÃO                          -->
+        <!-- ===================================== -->
+
+        <section class="visualizacao">
+
+
+            <div class="visualizacao-cabecalho">
+
+                <div>
+
+                    <h2>
+                        Visualização
+                    </h2>
+
+                    <p>
+                        Vermelho = corte ·
+                        Azul = gravação ·
+                        Preto = preenchimento opcional
+                    </p>
+
+                </div>
+
+
+                <div
+                    id="dimensoesFinais"
+                    class="dimensoes-finais"
+                >
+                    Dimensões finais: —
+                </div>
+
+            </div>
+
+
+
+            <!-- ================================= -->
+            <!-- PRANCHETA                         -->
+            <!-- ================================= -->
+
+            <div class="preview-scroll">
+
+                <div
+                    id="mesaMedicao"
+                    class="mesa-medicao"
+                >
+
+                    <div class="canto-regua">
+                        mm
+                    </div>
+
+
+                    <div
+                        id="reguaHorizontal"
+                        class="regua-horizontal"
+                    ></div>
+
+
+                    <div
+                        id="reguaVertical"
+                        class="regua-vertical"
+                    ></div>
+
+
+                    <div
+                        id="areaMedicao"
+                        class="area-medicao"
+                    >
+
+                        <div
+                            id="pecaPreview"
+                            class="peca-preview"
+                        ></div>
+
+
+                        <div
+                            id="medidasPreview"
+                            class="medidas-preview"
+                        >
+                            —
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================================= -->
+            <!-- DOWNLOAD                          -->
+            <!-- ================================= -->
+
+            <div class="acoes-preview">
+
+                <button
+                    id="baixar"
+                    disabled
+                >
+                    Baixar SVG
+                </button>
+
+            </div>
+
+
+            <div
+                id="mensagem"
+                class="mensagem"
+            ></div>
+
+
+            <div class="legenda">
+
+                <span class="legenda-corte">
+                    ● Corte
+                </span>
+
+                <span class="legenda-gravacao">
+                    ● Gravação
+                </span>
+
+                <span class="legenda-preto">
+                    ● Preenchimento
+                </span>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ===================================== -->
+        <!-- CONTROLES                             -->
+        <!-- ===================================== -->
+
+        <section class="controles">
+
+
+            <!-- ================================= -->
+            <!-- ARQUIVO                           -->
+            <!-- ================================= -->
+
+            <div class="grupo-controle">
+
+                <label>
+                    Personagem ou desenho
+                </label>
+
+
+                <label
+                    for="arquivoSvg"
+                    class="botao-upload botao-upload-principal"
+                >
+                    Selecionar SVG
+                </label>
+
+
+                <input
+                    type="file"
+                    id="arquivoSvg"
+                    accept=".svg,image/svg+xml"
+                    hidden
+                >
+
+
+                <small id="nomeArquivo">
+                    Nenhum arquivo selecionado.
+                </small>
+
+            </div>
+
+
+
+            <!-- ================================= -->
+            <!-- FONTES DE SVG                     -->
+            <!-- ================================= -->
+
+            <div class="grupo-controle grupo-fontes">
+
+                <label>
+                    Buscar SVG
+                </label>
+
+
+                <div class="acoes-fontes">
+
+                    <a
+                        class="botao-fonte"
+                        href="https://svgcrown.com/pokemon.php"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Abrir coleção de SVGs de Pokémon"
+                    >
+                        Pokemon
+                    </a>
+
+
+                    <a
+                        class="botao-fonte"
+                        href="https://game-icons.net/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Abrir Game-Icons"
+                    >
+                        Game-Icons
+                    </a>
+
+
+                    <a
+                        class="botao-fonte"
+                        href="https://freesvg.org/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Abrir FreeSVG"
+                    >
+                        Free-SVG
+                    </a>
+
+
+                    <a
+                        class="botao-fonte"
+                        href="https://www.svgrepo.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Abrir SVG Repo"
+                    >
+                        SVG-repo
+                    </a>
+
+                </div>
+
+
+                <small>
+                    Baixe o desenho no formato SVG e verifique a licença
+                    indicada pelo site de origem antes de utilizá-lo.
+                </small>
+
+            </div>
+
+
+
+            <!-- ================================= -->
+            <!-- PREVIEW DO SVG                    -->
+            <!-- ================================= -->
+
+            <div
+                id="previewArquivo"
+                class="preview-arquivo"
+            >
+                O SVG carregado aparecerá aqui.
+            </div>
+
+
+
+            <!-- ================================= -->
+            <!-- FORMATO                           -->
+            <!-- ================================= -->
+
+            <div class="separador">
+                Formato
+            </div>
+
+
+            <div class="seletor-formato">
+
+                <label class="formato-card">
+
+                    <input
+                        type="radio"
+                        name="formato"
+                        value="chaveiro"
+                        id="formatoChaveiro"
+                        checked
+                    >
+
+                    <span>
+
+                        <strong>
+                            Chaveiro
+                        </strong>
+
+                        <small>
+                            Contorno do personagem
+                        </small>
+
+                    </span>
+
+                </label>
+
+
+                <label class="formato-card">
+
+                    <input
+                        type="radio"
+                        name="formato"
+                        value="card"
+                        id="formatoCard"
+                    >
+
+                    <span>
+
+                        <strong>
+                            Card
+                        </strong>
+
+                        <small>
+                            Cartão padronizado
+                        </small>
+
+                    </span>
+
+                </label>
+
+            </div>
+
+
+
+            <!-- ================================= -->
+            <!-- CHAVEIRO                          -->
+            <!-- ================================= -->
+
+            <div
+                id="controlesChaveiro"
+            >
+
+                <div class="separador">
+                    Chaveiro
+                </div>
+
+
+                <div class="grupo-controle">
+
+                    <label for="tamanhoPersonagem">
+
+                        Tamanho:
+
+                        <strong id="valorTamanhoPersonagem">
+                            30 mm
+                        </strong>
+
+                    </label>
+
+
+                    <input
+                        type="range"
+                        id="tamanhoPersonagem"
+                        min="20"
+                        max="50"
+                        value="30"
+                        step="1"
+                    >
+
+
+                    <small>
+                        Altura nominal do personagem ou desenho.
+                    </small>
+
+                </div>
+
+
+                <div class="grupo-controle">
+
+                    <label for="borda">
+
+                        Margem da base:
+
+                        <strong id="valorBorda">
+                            2.0 mm
+                        </strong>
+
+                    </label>
+
+
+                    <input
+                        type="range"
+                        id="borda"
+                        min="0.5"
+                        max="5"
+                        value="2"
+                        step="0.1"
+                    >
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================================= -->
+            <!-- CARD                              -->
+            <!-- ================================= -->
+
+            <div
+                id="controlesCard"
+                class="hidden"
+            >
+
+                <div class="separador">
+                    Card
+                </div>
+
+
+                <div class="grade-card">
+
+
+                    <div class="grupo-controle">
+
+                        <label for="cardLargura">
+                            Largura
+                        </label>
+
+
+                        <div class="campo-unidade">
+
+                            <input
+                                type="number"
+                                id="cardLargura"
+                                value="38"
+                                min="30"
+                                max="80"
+                                step="1"
+                            >
+
+                            <span>
+                                mm
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="grupo-controle">
+
+                        <label for="cardAltura">
+                            Altura
+                        </label>
+
+
+                        <div class="campo-unidade">
+
+                            <input
+                                type="number"
+                                id="cardAltura"
+                                value="50"
+                                min="35"
+                                max="100"
+                                step="1"
+                            >
+
+                            <span>
+                                mm
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="grupo-controle">
+
+                        <label for="cardRaio">
+                            Cantos
+                        </label>
+
+
+                        <div class="campo-unidade">
+
+                            <input
+                                type="number"
+                                id="cardRaio"
+                                value="3"
+                                min="0"
+                                max="10"
+                                step="0.5"
+                            >
+
+                            <span>
+                                mm
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="grupo-controle">
+
+                        <label for="cardMargem">
+                            Margem desenho
+                        </label>
+
+
+                        <div class="campo-unidade">
+
+                            <input
+                                type="number"
+                                id="cardMargem"
+                                value="4"
+                                min="2"
+                                max="15"
+                                step="0.5"
+                            >
+
+                            <span>
+                                mm
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="grupo-controle">
+
+                    <label class="opcao-checkbox">
+
+                        <input
+                            type="checkbox"
+                            id="cardArgola"
+                            checked
+                        >
+
+                        <span>
+
+                            <strong>
+                                Adicionar argola
+                            </strong>
+
+                            <small>
+                                Desative para gerar somente o cartão,
+                                sem furo ou argola.
+                            </small>
+
+                        </span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================================= -->
+            <!-- ARGOLA                            -->
+            <!-- ================================= -->
+
+            <div class="separador">
+                Argola
+            </div>
+
+
+            <div class="grade-parametros">
+
+
+                <div class="grupo-controle">
+
+                    <label for="furo">
+                        Furo
+                    </label>
+
+
+                    <div class="campo-unidade">
+
+                        <input
+                            type="number"
+                            id="furo"
+                            value="4.0"
+                            min="2"
+                            max="8"
+                            step="0.1"
+                        >
+
+                        <span>
+                            mm
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="grupo-controle">
+
+                    <label for="espessuraArgola">
+                        Espessura
+                    </label>
+
+
+                    <div class="campo-unidade">
+
+                        <input
+                            type="number"
+                            id="espessuraArgola"
+                            value="1.25"
+                            min="0.5"
+                            max="5"
+                            step="0.05"
+                        >
+
+                        <span>
+                            mm
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="grupo-controle">
+
+                <label for="posicaoArgola">
+
+                    Posição:
+
+                    <strong id="valorPosicaoArgola">
+                        25%
+                    </strong>
+
+                </label>
+
+
+                <input
+                    type="range"
+                    id="posicaoArgola"
+                    min="5"
+                    max="95"
+                    value="25"
+                    step="1"
+                >
+
+            </div>
+
+
+
+            <!-- ================================= -->
+            <!-- IDENTIFICAÇÃO                     -->
+            <!-- ================================= -->
+
+            <div class="separador">
+                Identificação
+            </div>
+
+
+            <div class="grupo-controle">
+
+                <label class="opcao-checkbox">
+
+                    <input
+                        type="checkbox"
+                        id="identificarAutor"
+                    >
+
+
+                    <span>
+
+                        <strong>
+                            Identificar autor
+                        </strong>
+
+                        <small>
+                            Nome em azul 5 mm abaixo da peça.
+                        </small>
+
+                    </span>
+
+                </label>
+
+            </div>
+
+
+            <div class="grupo-controle">
+
+                <label for="nomeAutor">
+                    Nome do autor
+                </label>
+
+
+                <input
+                    type="text"
+                    id="nomeAutor"
+                    maxlength="40"
+                    placeholder="Ex.: Herbert"
+                    disabled
+                >
+
+            </div>
+
+
+
+            <!-- ================================= -->
+            <!-- SAÍDA PARA LASER                  -->
+            <!-- ================================= -->
+
+            <div class="separador">
+                Saída para laser
+            </div>
+
+
+            <div class="grupo-controle">
+
+                <label
+                    class="opcao-checkbox opcao-preenchimento"
+                >
+
+                    <input
+                        type="checkbox"
+                        id="preenchimentoPreto"
+                    >
+
+
+                    <span>
+
+                        <strong>
+                            Preenchimento preto
+                        </strong>
+
+                        <small>
+                            Opcional. A gravação preenchida
+                            tende a demorar mais.
+                        </small>
+
+                    </span>
+
+                </label>
+
+            </div>
+
+
+
+            <!-- ================================= -->
+            <!-- GERAR                             -->
+            <!-- ================================= -->
+
+            <button
+                id="gerarChaveiro"
+                class="botao-gerar"
+                disabled
+            >
+                Gerar
+            </button>
+
+
+        </section>
+
+
+    </div>
+
+
+
+    <!-- ========================================= -->
+    <!-- RODAPÉ                                    -->
+    <!-- ========================================= -->
+
+    <footer class="rodape">
+
+        NuRIA — Núcleo de Pesquisas em Robótica e IA
+
+    </footer>
+
+
+</main>
+
+
+
+<script
+    src="https://cdn.jsdelivr.net/npm/pathkit-wasm@1.0.0/bin/pathkit.js"
+></script>
+
+
+<script src="script.js?v=1"></script>
+
+
+</body>
+
+</html>
