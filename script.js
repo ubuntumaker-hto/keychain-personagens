@@ -1,6 +1,6 @@
 // =====================================================
 // Gerador de chaveiros e cards de personagens - NuRIA
-// Versão 1
+// Versão 1.1.0
 //
 // Baseado no mesmo padrão do gerador de futebol.
 //
