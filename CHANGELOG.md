@@ -2,6 +2,7 @@
 
 ## Não publicado — 1.1.0
 
+- Referencia o documento central de monitoramento no README e esclarece a configuração de produção e a pendência da Medição otimizada. Base `17be9fb`. Alteração em `README.md` e `CHANGELOG.md`.
 - Adiciona GA4 com Consent Mode básico, escolha persistente e revogação.
 - Configura URL canônica e título próprios para esta ferramenta, com isolamento da preferência e dos cookies.
 - Base: `7d40a36`. A integração adiciona `analytics.js` e `analytics.css` e atualiza `index.html` e `README.md`.
